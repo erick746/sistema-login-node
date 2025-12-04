@@ -1,0 +1,76 @@
+body {
+  /* 1. Altura completa de la pantalla */
+  height: 100vh;
+
+  /* 2. Quitamos márgenes molestos por defecto */
+  margin: 0;
+
+  /* 3. Activamos el modo "Caja Flexible" */
+  display: flex;
+
+  /* 4. Centramos horizontalmente (Eje X) */
+  justify-content: center;
+
+  /* 5. Centramos verticalmente (Eje Y) */
+  align-items: center;
+
+  /* Color de fondo suave (gris claro) para que resalte el formulario */
+  background-color: #f0f2f5;
+
+  /* Fuente moderna (sin remates) */
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.formulario {
+  /* Fondo blanco para contrastar con el gris del body */
+  background-color: white;
+
+  /* Espacio interno (AIRE). Muy importante. */
+  padding: 40px;
+
+  /* Bordes redondeados (se ve más amigable) */
+  border-radius: 10px;
+
+  /* La magia: Sombra suave. 
+       0px eje X, 4px eje Y, 10px difuminado, color negro con 10% transparencia */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+  /* Ancho fijo para que no se estire infinito */
+  width: 350px;
+
+  /* Opcional: Para que los inputs se ordenen uno bajo otro */
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Espacio entre cada elemento del formulario */
+}
+form h1 {
+  font-size: 28px;
+}
+form {
+  background-color: antiquewhite;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+}
+.formulario input {
+  width: 100%; /* Que ocupen todo el ancho disponible */
+  padding: 10px; /* Hacemos la caja más "gordita" para escribir cómodo */
+  margin-bottom: 15px; /* Separamos un input del otro automáticamente */
+  border: 1px solid #ccc; /* Borde suave */
+  border-radius: 5px; /* Bordes redondeados */
+  box-sizing: border-box; /* TRUCO DE SENIOR: Evita que el padding rompa el ancho */
+}
+
+/* Y para el botón, para que destaque */
+.boton {
+  background-color: #007bff; /* Azul profesional */
+  color: white;
+  font-weight: bold;
+  cursor: pointer; /* Que salga la manita al pasar el mouse */
+  border: none;
+}
+.boton:hover {
+  background-color: #0056b3; /* Se oscurece al pasar el mouse */
+}

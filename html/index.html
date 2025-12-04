@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi primer formulario</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="formulario">
+      <form action="">
+        <h1>Formulario registro</h1>
+        <label for="nombre">Ingrese su nombre completo</label>
+        <input id="nombre" type="text" placeholder="nombre" /> <br /><br />
+        <label for="contraseña">Ingrese su contraseña</label>
+        <input
+          id="contraseña"
+          type="password"
+          placeholder="contraseña"
+        /><br /><br />
+
+        <label for="contraseña nueva">Ingrese su contraseña nuevamente</label>
+        <input
+          id="confirmacionContraseña"
+          type="password"
+          placeholder="contraseña"
+        /><br /><br />
+        <label for="correo">Correo</label>
+        <input type="email" placeholder="correo" id="correo" /><br /><br />
+        <input type="button" value="Enviar" class="boton" />
+      </form>
+    </div>
+    <h1 class="mostrarMensaje" style="display: none"></h1>
+    <script src="/js/app.js" type="module"></script>
+  </body>
+</html>
