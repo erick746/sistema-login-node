@@ -4,7 +4,7 @@
 const express = require("express"); // El Chef: Maneja el servidor
 const cors = require("cors"); // El Portero: Deja pasar al navegador
 const mysql = require("mysql2"); // El Mensajero: Habla con la Base de Datos
-
+const bcrypt = require("bcrypt"); //agregamos esto para incriptar la contra
 // ==========================================
 // 2. CONFIGURAR LA APP (El Restaurante)
 // ==========================================
@@ -33,33 +33,55 @@ db.connect((err) => {
 });
 
 // ==========================================
-// 5. RUTA DE REGISTRO (El Mesero)
+// 5. RUTA DE REGISTRO (AHORA SEGURA 🔒)
 // ==========================================
-app.post("/registrar", (req, res) => {
-  // 1. Recibimos los datos que vienen del Frontend
-  // (Destructuring: sacamos las variables de la caja)
-  const { nombre, correo, password } = req.body;
+// OJO: Agregué la palabra 'async' aquí abajo 👇
+// ==========================================
+// 6. RUTA DE LOGIN (CON SEGURIDAD BCRYPT 🔒)
+// ==========================================
+app.post("/login", async (req, res) => {
+  // <--- OJO: Tiene que decir 'async'
+  const { correo, password } = req.body;
 
-  // 2. Preparamos la orden SQL
-  // Los signos de interrogación (?) son por seguridad (evitan hackeos)
-  const sql =
-    "INSERT INTO usuarios (nombre, correo, password_hash) VALUES (?, ?, ?)";
+  // 1. Buscamos SOLO por correo (Ya no por contraseña)
+  const sql = "SELECT * FROM usuarios WHERE correo = ?";
 
-  // 3. Enviamos la orden a la Base de Datos
-  db.query(sql, [nombre, correo, password], (err, result) => {
-    // Si algo sale mal (ej: el correo ya existe)...
+  db.query(sql, [correo], async (err, result) => {
+    // Error técnico
     if (err) {
-      console.error("❌ Error al guardar:", err);
-      res.status(500).send("Error al registrar el usuario");
+      console.error("❌ Error:", err);
+      res.status(500).send("Error del servidor");
       return;
     }
 
-    // Si todo sale bien...
-    console.log("✅ Usuario registrado con éxito. ID:", result.insertId);
-    res.status(200).send("¡Usuario registrado exitosamente!");
+    // Si no encontró el correo
+    if (result.length === 0) {
+      console.log("⚠️ Usuario no encontrado");
+      res.status(401).send("Correo o contraseña incorrectos");
+      return;
+    }
+
+    // 2. Si encontró el correo, traemos los datos encriptados
+    const usuarioEncontrado = result[0];
+
+    // 3. LA MAGIA: Comparamos la contraseña escrita con el Hash guardado
+    const coinciden = await bcrypt.compare(
+      password,
+      usuarioEncontrado.password_hash
+    );
+
+    if (coinciden == true) {
+      console.log("✅ Login exitoso:", usuarioEncontrado.nombre);
+      res.status(200).json({
+        mensaje: "¡Bienvenido!",
+        usuario: usuarioEncontrado.nombre,
+      });
+    } else {
+      console.log("⛔ Contraseña incorrecta (El hash no coincide)");
+      res.status(401).send("Correo o contraseña incorrectos");
+    }
   });
 });
-
 // ==========================================
 // 6. RUTA DE LOGIN (El Cadenero)
 // ==========================================
